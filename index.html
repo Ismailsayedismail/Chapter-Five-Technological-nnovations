@@ -1,0 +1,1090 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الفصل الخامس: نظم إدارة التعلم ومنصات التعلم</title>
+    <!-- تحميل Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- تحميل مكتبة Animate On Scroll (AOS) للتأثيرات -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    
+    <style>
+        /* استخدام خط Inter الافتراضي من Tailwind */
+        body {
+            font-family: 'Inter', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        /* تخصيص ليدعم الوضع الليلي */
+        :root {
+            color-scheme: light dark;
+        }
+
+        /* تنسيق شريط التمرير */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+            /* للوضع الليلي */
+            background: #2d3748; 
+            border-radius: 10px;
+        }
+        html.dark ::-webkit-scrollbar-track {
+            background: #2d3748;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #888;
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #555;
+        }
+        
+        /* تنسيق الأكورديون التفاعلي */
+        .accordion-button {
+            transition: background-color 0.3s ease;
+        }
+        .accordion-button.active {
+            background-color: #3b82f6; /* أزرق */
+            color: white;
+        }
+        .accordion-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s ease-out;
+        }
+        .accordion-content.open {
+            max-height: 500px; /* ارتفاع كافي للمحتوى */
+        }
+        
+        /* تنسيق التابات التفاعلية */
+        .tab-button.active {
+            border-bottom-color: #3b82f6;
+            color: #3b82f6;
+        }
+
+        /* تنسيق الرابط النشط في الشريط الجانبي */
+        .sidebar-link.active {
+            background-color: #3b82f6; /* لون أزرق */
+            color: white;
+        }
+        .sidebar-link.active:hover {
+            background-color: #2563eb; /* أزرق أغمق عند المرور */
+        }
+
+        /* تحسين وضوح النص في كلا الوضعين */
+        body {
+            color: #1f2937; /* نص داكن في الوضع الفاتح */
+        }
+        .dark body {
+            color: #f9fafb; /* نص فاتح في الوضع الداكن */
+        }
+        
+        /* ضمان وضوح النص في جميع العناصر */
+        p, li, span, div {
+            color: inherit;
+        }
+        
+        /* تحسين الألوان للعناوين */
+        h1, h2, h3, h4, h5, h6 {
+            color: inherit;
+        }
+        
+        /* تأثيرات تبديل الثيم */
+        .theme-transition {
+            transition: background-color 0.5s cubic-bezier(0.4, 0, 0.2, 1),
+                        color 0.5s cubic-bezier(0.4, 0, 0.2, 1),
+                        border-color 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        /* تأثير الموجة عند التبديل */
+        @keyframes ripple {
+            0% {
+                transform: scale(0);
+                opacity: 1;
+            }
+            100% {
+                transform: scale(4);
+                opacity: 0;
+            }
+        }
+        
+        .ripple-effect {
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .ripple-effect::after {
+            content: '';
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(102, 126, 234, 0.3);
+            width: 100px;
+            height: 100px;
+            margin-top: -50px;
+            margin-left: -50px;
+            top: 50%;
+            left: 50%;
+            animation: ripple 0.6s;
+            pointer-events: none;
+        }
+        
+        /* تأثير دوران الأيقونة */
+        @keyframes rotate {
+            from {
+                transform: rotate(0deg);
+            }
+            to {
+                transform: rotate(360deg);
+            }
+        }
+        
+        .icon-rotate {
+            animation: rotate 0.6s ease-in-out;
+        }
+        
+        /* تأثير fade للعناصر عند التبديل */
+        .fade-theme {
+            animation: fadeIn 0.5s ease-in-out;
+        }
+        
+        @keyframes fadeIn {
+            from {
+                opacity: 0.7;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+        
+        /* تأثير glow للزر */
+        .theme-toggle-btn {
+            position: relative;
+            transition: all 0.3s ease;
+        }
+        
+        .theme-toggle-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 0 20px rgba(102, 126, 234, 0.5);
+        }
+        
+        .theme-toggle-btn:active {
+            transform: scale(0.95);
+        }
+        
+        /* تأثير النجوم الخلفية عند التبديل للوضع الداكن */
+        @keyframes twinkle {
+            0%, 100% {
+                opacity: 0.3;
+            }
+            50% {
+                opacity: 1;
+            }
+        }
+        
+        .star {
+            position: absolute;
+            background: white;
+            border-radius: 50%;
+            animation: twinkle 2s infinite;
+        }
+        
+        /* تحسين contrast للألوان */
+        .bg-white {
+            background-color: #ffffff;
+        }
+        .dark .bg-white {
+            background-color: #1f2937;
+        }
+        
+        .text-gray-900 {
+            color: #111827;
+        }
+        .dark .text-gray-900 {
+            color: #f9fafb;
+        }
+        
+        .text-gray-700 {
+            color: #374151;
+        }
+        .dark .text-gray-700 {
+            color: #d1d5db;
+        }
+        
+        .text-gray-300 {
+            color: #d1d5db;
+        }
+        .dark .text-gray-300 {
+            color: #6b7280;
+        }
+        
+        /* تأثير pulse للزر */
+        @keyframes pulse-glow {
+            0%, 100% {
+                box-shadow: 0 0 0 0 rgba(102, 126, 234, 0.7);
+            }
+            50% {
+                box-shadow: 0 0 0 10px rgba(102, 126, 234, 0);
+            }
+        }
+        
+        .theme-toggle-btn.active {
+            animation: pulse-glow 2s infinite;
+        }
+
+        /* تأثيرات النور للدكتور */
+        @keyframes glow-pulse {
+            0%, 100% {
+                text-shadow: 
+                    0 0 10px rgba(255, 215, 0, 0.8),
+                    0 0 20px rgba(255, 215, 0, 0.6),
+                    0 0 30px rgba(255, 215, 0, 0.4),
+                    0 0 40px rgba(255, 215, 0, 0.3);
+            }
+            50% {
+                text-shadow: 
+                    0 0 20px rgba(255, 215, 0, 1),
+                    0 0 30px rgba(255, 215, 0, 0.8),
+                    0 0 40px rgba(255, 215, 0, 0.6),
+                    0 0 50px rgba(255, 215, 0, 0.4),
+                    0 0 60px rgba(255, 215, 0, 0.3);
+            }
+        }
+
+        /* تأثيرات النور للدكتور - محسنة بشكل كبير */
+        @keyframes glow-pulse {
+            0%, 100% {
+                text-shadow: 
+                    0 0 10px rgba(255, 215, 0, 0.9),
+                    0 0 20px rgba(255, 215, 0, 0.7),
+                    0 0 30px rgba(255, 215, 0, 0.5),
+                    0 0 40px rgba(255, 215, 0, 0.4),
+                    0 0 50px rgba(255, 215, 0, 0.3);
+                filter: drop-shadow(0 0 15px rgba(255, 215, 0, 0.8));
+            }
+            50% {
+                text-shadow: 
+                    0 0 20px rgba(255, 215, 0, 1),
+                    0 0 30px rgba(255, 215, 0, 0.9),
+                    0 0 40px rgba(255, 215, 0, 0.7),
+                    0 0 50px rgba(255, 215, 0, 0.6),
+                    0 0 60px rgba(255, 215, 0, 0.5),
+                    0 0 70px rgba(255, 215, 0, 0.4);
+                filter: drop-shadow(0 0 25px rgba(255, 215, 0, 1));
+            }
+        }
+
+        @keyframes shimmer {
+            0% {
+                background-position: -1000% 0;
+            }
+            100% {
+                background-position: 1000% 0;
+            }
+        }
+
+        .doctor-name-glow {
+            color: #ffd700;
+            font-weight: 800;
+            font-size: 1.5rem;
+            animation: glow-pulse 3s ease-in-out infinite;
+            text-decoration: none;
+            display: inline-block;
+            transition: all 0.4s ease;
+            position: relative;
+            background: linear-gradient(
+                90deg,
+                #ffd700 0%,
+                #fff700 25%,
+                #ffd700 50%,
+                #fff700 75%,
+                #ffd700 100%
+            );
+            background-size: 200% 100%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: glow-pulse 3s ease-in-out infinite, shimmer 4s linear infinite;
+        }
+
+        .doctor-name-glow:hover {
+            transform: scale(1.1);
+            filter: drop-shadow(0 0 30px rgba(255, 215, 0, 1));
+        }
+
+        .doctor-name-glow::before {
+            content: '✨';
+            position: absolute;
+            right: -30px;
+            top: 50%;
+            transform: translateY(-50%);
+            animation: twinkle 2s infinite;
+        }
+
+        .doctor-name-glow::after {
+            content: '✨';
+            position: absolute;
+            left: -30px;
+            top: 50%;
+            transform: translateY(-50%);
+            animation: twinkle 2s infinite 1s;
+        }
+
+        /* تحسينات الفوتر العصري */
+        @keyframes gradientShift {
+            0%, 100% {
+                background-position: 0% 50%;
+            }
+            50% {
+                background-position: 100% 50%;
+            }
+        }
+
+        .footer-modern {
+            background: linear-gradient(135deg, #0f0c29 0%, #302b63 25%, #24243e 50%, #1e3c72 75%, #2a5298 100%);
+            background-size: 400% 400%;
+            animation: gradientShift 20s ease infinite;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .footer-modern::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 20% 50%, rgba(102, 126, 234, 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(118, 75, 162, 0.15) 0%, transparent 50%),
+                url('data:image/svg+xml,<svg width="100" height="100" xmlns="http://www.w3.org/2000/svg"><defs><pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(255,255,255,0.05)" stroke-width="1"/></pattern></defs><rect width="100" height="100" fill="url(%23grid)"/></svg>');
+            opacity: 0.6;
+            z-index: 0;
+        }
+
+        .footer-modern::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 150px;
+            background: linear-gradient(to top, rgba(0, 0, 0, 0.3), transparent);
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        .footer-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .footer-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 2rem;
+            transition: all 0.4s ease;
+        }
+
+        .footer-card:hover {
+            background: rgba(255, 255, 255, 0.1);
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .footer-title {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-weight: 700;
+            font-size: 1.25rem;
+            margin-bottom: 1.5rem;
+            position: relative;
+            display: inline-block;
+        }
+
+        .footer-title::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            right: 0;
+            width: 50px;
+            height: 3px;
+            background: linear-gradient(90deg, #667eea, #764ba2);
+            border-radius: 2px;
+        }
+
+        .footer-link-item {
+            transition: all 0.3s ease;
+            padding: 0.5rem;
+            border-radius: 8px;
+            display: inline-block;
+            width: 100%;
+        }
+
+        .footer-link-item:hover {
+            background: rgba(255, 255, 255, 0.1);
+            transform: translateX(-5px);
+            padding-right: 1rem;
+        }
+
+        .footer-contact-icon {
+            transition: all 0.3s ease;
+        }
+
+        .footer-contact-item:hover .footer-contact-icon {
+            transform: scale(1.2) rotate(10deg);
+            color: #ffd700;
+        }
+
+        .footer-wave {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 100px;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+                .footer-waves {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 100px;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        .footer-waves svg {
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+            height: 100%;
+        }
+    </style>
+</head>
+<body class="bg-gray-100 dark:bg-gray-900 text-gray-900 dark:text-gray-100 theme-transition">
+
+    <!-- الهيدر -->
+    <header class="bg-white dark:bg-gray-800 shadow-lg sticky top-0 z-50 w-full theme-transition" data-aos="fade-down">
+        <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <h1 class="text-3xl font-bold text-blue-600 dark:text-blue-400 theme-transition">
+                الفصل الخامس: نظم إدارة التعلم ومنصات التعلم
+            </h1>
+            <!-- زر تبديل الوضع الليلي محسّن -->
+            <button id="theme-toggle" class="theme-toggle-btn relative p-3 rounded-full bg-gradient-to-r from-blue-500 to-purple-600 dark:from-yellow-400 dark:to-orange-500 text-white shadow-lg hover:shadow-xl transition-all duration-300 overflow-hidden" style="width: 48px; height: 48px;">
+                <!-- أيقونة القمر (تظهر في الوضع الفاتح) -->
+                <svg id="theme-toggle-dark-icon" class="w-6 h-6 absolute inset-0 m-auto transition-all duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" style="opacity: 1;">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path>
+                </svg>
+                <!-- أيقونة الشمس (تظهر في الوضع الليلي) -->
+                <svg id="theme-toggle-light-icon" class="w-6 h-6 absolute inset-0 m-auto transition-all duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" style="opacity: 0;">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M12 12a4 4 0 100-8 4 4 0 000 8z"></path>
+                </svg>
+            </button>
+        </div>
+    </header>
+
+    <!-- المحتوى الرئيسي -->
+    <div class="container mx-auto px-4 py-8">
+        <div class="md:flex">
+            <!-- الشريط الجانبي للتنقل (يظهر يميناً في RTL) -->
+            <aside class="w-full md:w-64 lg:w-72 mb-8 md:mb-0 md:ml-8" data-aos="fade-left">
+                <nav class="sticky top-24 bg-white dark:bg-gray-800 shadow-md rounded-lg p-4 theme-transition">
+                    <h3 class="text-xl font-semibold mb-4 border-b pb-2 dark:border-gray-600">أقسام الفصل</h3>
+                    <ul class="space-y-2">
+                        <li><a href="#goal" class="sidebar-link block px-4 py-2 rounded-md hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors">الهدف العام</a></li>
+                        <li><a href="#intro-lms" class="sidebar-link block px-4 py-2 rounded-md hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors">مقدمة في نظم الإدارة (LMS)</a></li>
+                        <li><a href="#lms-tasks" class="sidebar-link block px-4 py-2 rounded-md hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors">مهام نظم إدارة التعلم</a></li>
+                        <li><a href="#lms-importance" class="sidebar-link block px-4 py-2 rounded-md hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors">أهمية نظم إدارة التعلم</a></li>
+                        <li><a href="#platforms" class="sidebar-link block px-4 py-2 rounded-md hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors">منصات التعلم</a></li>
+                        <li><a href="#lms-vs-platforms" class="sidebar-link block px-4 py-2 rounded-md hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors">الفرق بين النظم والمنصات</a></li>
+                        <li><a href="#egypt-use" class="sidebar-link block px-4 py-2 rounded-md hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors">التوظيف في التعليم المصري</a></li>
+                        <li><a href="#edmodo" class="sidebar-link block px-4 py-2 rounded-md hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors pr-8 text-sm">- منصة إدمودو</a></li>
+                        <li><a href="#thaker" class="sidebar-link block px-4 py-2 rounded-md hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors pr-8 text-sm">- منصة ذاكر</a></li>
+                        <li><a href="#nagwa" class="sidebar-link block px-4 py-2 rounded-md hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors pr-8 text-sm">- منصة نجوى</a></li>
+                        <li><a href="#live" class="sidebar-link block px-4 py-2 rounded-md hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors pr-8 text-sm">- منصة البث المباشر</a></li>
+                        <li><a href="#universities" class="sidebar-link block px-4 py-2 rounded-md hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors pr-8 text-sm">- منصات الجامعات</a></li>
+                    </ul>
+                </nav>
+            </aside>
+
+            <!-- المحتوى الأساسي (يظهر يساراً في RTL) -->
+            <main class="flex-1">
+                
+                <!-- الهدف العام -->
+                <section id="goal" class="mb-12 p-6 bg-white dark:bg-gray-800 rounded-lg shadow-xl theme-transition" data-aos="fade-up">
+                    <h2 class="text-2xl font-bold text-blue-600 dark:text-blue-400 mb-4">الهدف العام للفصل</h2>
+                    <p class="text-lg leading-relaxed">
+                        يهدف هذا الفصل إلى إعطاء فكرة نظرية شاملة عن "نظم إدارة التعلم" (LMS)، والتي تعد من الأدوات الإلكترونية التي قامت بميكنة كافة عمليات التعليم في المؤسسات التعليمية وسهلت عمليات التعليم الإلكتروني. سنتعرف أيضاً على أمثلة لأشهر نظم إدارة التعلم حول العالم وكيفية تطبيقها في مجال التخصص.
+                    </p>
+                </section>
+
+                <!-- مقدمة في نظم الإدارة -->
+                <section id="intro-lms" class="mb-12 p-6 bg-white dark:bg-gray-800 rounded-lg shadow-lg theme-transition" data-aos="fade-right">
+                    <h2 class="text-2xl font-bold text-blue-600 dark:text-blue-400 mb-4">مقدمة في نظم إدارة التعلم (LMS)</h2>
+                    <p class="text-lg mb-4">
+                        نظم إدارة التعلم (Learning Management System) هي من تطبيقات التعليم الإلكتروني، وهي عبارة عن منصة ويب تم تصميمها للمساعدة في إدارة عملية التعلم عبر الإنترنت بشكل كامل.
+                    </p>
+                    <p class="text-md">
+                        <strong>أمثلة شهيرة:</strong>
+                        <span class="inline-block bg-gray-200 dark:bg-gray-700 rounded-full px-3 py-1 text-sm font-semibold text-gray-700 dark:text-gray-200 mr-2 mb-2 transform hover:scale-110 hover:bg-blue-200 dark:hover:bg-blue-700 transition-all duration-200">Moodle (مجاني)</span>
+                        <span class="inline-block bg-gray-200 dark:bg-gray-700 rounded-full px-3 py-1 text-sm font-semibold text-gray-700 dark:text-gray-200 mr-2 mb-2 transform hover:scale-110 hover:bg-blue-200 dark:hover:bg-blue-700 transition-all duration-200">A Tuter (مجاني)</span>
+                        <span class="inline-block bg-gray-200 dark:bg-gray-700 rounded-full px-3 py-1 text-sm font-semibold text-gray-700 dark:text-gray-200 mr-2 mb-2 transform hover:scale-110 hover:bg-blue-200 dark:hover:bg-blue-700 transition-all duration-200">Blackboard (تجاري)</span>
+                    </p>
+                </section>
+
+                <!-- مهام نظم إدارة التعلم (تفاعلي) -->
+                <section id="lms-tasks" class="mb-12" data-aos="fade-up">
+                    <h2 class="text-2xl font-bold text-blue-600 dark:text-blue-400 mb-6 text-center">مهام نظم إدارة التعلم (اضغط للفتح)</h2>
+                    <div class="space-y-4" id="accordion-container">
+                        <!-- المهمة 1 -->
+                        <div class="bg-white dark:bg-gray-800 rounded-lg shadow-md overflow-hidden theme-transition">
+                            <button class="accordion-button w-full text-right p-5 font-semibold text-lg flex justify-between items-center hover:bg-gray-100 dark:hover:bg-gray-700">
+                                <span>1. إدارة الدروس التعليمية</span>
+                                <svg class="w-6 h-6 transform transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                            </button>
+                            <div class="accordion-content">
+                                <p class="p-5 text-gray-700 dark:text-gray-300">
+                                    يقوم النظام باستضافة المحتويات التعليمية متعددة الوسائط (ملفات PowerPoint, PDF, فيديو) وجدولة المقرر وتوزيع المحاضرات على الأسابيع الدراسية.
+                                </p>
+                            </div>
+                        </div>
+                        <!-- المهمة 2 -->
+                        <div class="bg-white dark:bg-gray-800 rounded-lg shadow-md overflow-hidden theme-transition">
+                            <button class="accordion-button w-full text-right p-5 font-semibold text-lg flex justify-between items-center hover:bg-gray-100 dark:hover:bg-gray-700">
+                                <span>2. إدارة الأنشطة الإلكترونية</span>
+                                <svg class="w-6 h-6 transform transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                            </button>
+                            <div class="accordion-content">
+                                <p class="p-5 text-gray-700 dark:text-gray-300">
+                                    تمكين المعلمين من الإعلان عن أنشطة إلكترونية (مثل كتابة تقرير بحثي)، استقبال إجابات الطلاب، تقييمها، وإرسال النتائج والدرجات لكل طالب.
+                                </p>
+                            </div>
+                        </div>
+                        <!-- المهمة 3 -->
+                        <div class="bg-white dark:bg-gray-800 rounded-lg shadow-md overflow-hidden theme-transition">
+                            <button class="accordion-button w-full text-right p-5 font-semibold text-lg flex justify-between items-center hover:bg-gray-100 dark:hover:bg-gray-700">
+                                <span>3. إدارة الاختبارات الإلكترونية</span>
+                                <svg class="w-6 h-6 transform transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                            </button>
+                            <div class="accordion-content">
+                                <p class="p-5 text-gray-700 dark:text-gray-300">
+                                    يوفر النظام إمكانية برمجة اختبار إلكتروني موضوعي، ويقوم النظام تلقائياً بالتصحيح الإلكتروني وإظهار النتيجة الفورية للطالب وإضافة درجاته لملفه.
+                                </p>
+                            </div>
+                        </div>
+                        <!-- المزيد من المهام... -->
+                        <div class="bg-white dark:bg-gray-800 rounded-lg shadow-md overflow-hidden theme-transition">
+                            <button class="accordion-button w-full text-right p-5 font-semibold text-lg flex justify-between items-center hover:bg-gray-100 dark:hover:bg-gray-700">
+                                <span>4. عرض تقارير أداء الطلاب</span>
+                                <svg class="w-6 h-6 transform transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                            </button>
+                            <div class="accordion-content">
+                                <p class="p-5 text-gray-700 dark:text-gray-300">
+                                    يقوم النظام بعمل تقارير إلكترونية فورية تعرض أداء الطلاب (معدل الدخول، الدرجات في الأنشطة والاختبارات) ويمكن تصديرها كملفات إكسيل.
+                                </p>
+                            </div>
+                        </div>
+                        <div class="bg-white dark:bg-gray-800 rounded-lg shadow-md overflow-hidden theme-transition">
+                            <button class="accordion-button w-full text-right p-5 font-semibold text-lg flex justify-between items-center hover:bg-gray-100 dark:hover:bg-gray-700">
+                                <span>5. التواصل الصفي</span>
+                                <svg class="w-6 h-6 transform transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                            </button>
+                            <div class="accordion-content">
+                                <p class="p-5 text-gray-700 dark:text-gray-300">
+                                    توفير إمكانيات التواصل الإلكتروني الفعال بين جميع المشاركين عبر غرف الدردشة وحلقات النقاش الإلكترونية والمناقشات الصفية.
+                                </p>
+                            </div>
+                        </div>
+                        <div class="bg-white dark:bg-gray-800 rounded-lg shadow-md overflow-hidden theme-transition">
+                            <button class="accordion-button w-full text-right p-5 font-semibold text-lg flex justify-between items-center hover:bg-gray-100 dark:hover:bg-gray-700">
+                                <span>6. تنويع صلاحيات الاستخدام</span>
+                                <svg class="w-6 h-6 transform transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                            </button>
+                            <div class="accordion-content">
+                                <p class="p-5 text-gray-700 dark:text-gray-300">
+                                    تحديد فئات محددة للمستخدمين (معلم، متعلم، إداري، مصمم...) ليقوم كل عضو بتنفيذ المهام المطلوبة منه دون التدخل في مهام الآخرين.
+                                </p>
+                            </div>
+                        </div>
+                        <div class="bg-white dark:bg-gray-800 rounded-lg shadow-md overflow-hidden theme-transition">
+                            <button class="accordion-button w-full text-right p-5 font-semibold text-lg flex justify-between items-center hover:bg-gray-100 dark:hover:bg-gray-700">
+                                <span>7. التسجيل الإلكتروني للمقررات</span>
+                                <svg class="w-6 h-6 transform transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                            </button>
+                            <div class="accordion-content">
+                                <p class="p-5 text-gray-700 dark:text-gray-300">
+                                    إتاحة تسجيل الطلاب في المقررات ومتابعة تفاصيلها، وفي بعض الأحيان دفع الرسوم الدراسية إلكترونياً للمقررات غير المجانية.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- أهمية نظم إدارة التعلم -->
+                <section id="lms-importance" class="mb-12" data-aos="fade-left">
+                    <h2 class="text-2xl font-bold text-blue-600 dark:text-blue-400 mb-6 text-center">الأهمية التربوية لنظم إدارة التعلم</h2>
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                        <!-- البطاقة 1 -->
+                        <div class="bg-white dark:bg-gray-800 rounded-lg shadow-lg p-6 text-center transform hover:scale-105 transition-transform duration-300 theme-transition">
+                            <h3 class="text-xl font-semibold mb-2">توفير الوقت والجهد</h3>
+                            <p>توفير الوقت والتكلفة والمجهود لكافة أطراف العملية التعليمية.</p>
+                        </div>
+                        <!-- البطاقة 2 -->
+                        <div class="bg-white dark:bg-gray-800 rounded-lg shadow-lg p-6 text-center transform hover:scale-105 transition-transform duration-300 theme-transition">
+                            <h3 class="text-xl font-semibold mb-2">تعزيز التواصل الصفي</h3>
+                            <p>تعزيز التواصل بين الطالب والمعلم وأولياء الأمور عبر منتديات التحاور.</p>
+                        </div>
+                        <!-- البطاقة 3 -->
+                        <div class="bg-white dark:bg-gray-800 rounded-lg shadow-lg p-6 text-center transform hover:scale-105 transition-transform duration-300 theme-transition">
+                            <h3 class="text-xl font-semibold mb-2">سهولة توصيل المعلومات</h3>
+                            <p>سهولة الوصول للمواد التعليمية في أي وقت وأي مكان.</p>
+                        </div>
+                        <!-- البطاقة 4 -->
+                        <div class="bg-white dark:bg-gray-800 rounded-lg shadow-lg p-6 text-center transform hover:scale-105 transition-transform duration-300 theme-transition">
+                            <h3 class="text-xl font-semibold mb-2">سهولة تتبع المستوى</h3>
+                            <p>سهولة تتبع المعلم لمستويات طلابه، وإطلاع أولياء الأمور عليها.</p>
+                        </div>
+                        <!-- البطاقة 5 -->
+                        <div class="bg-white dark:bg-gray-800 rounded-lg shadow-lg p-6 text-center transform hover:scale-105 transition-transform duration-300 theme-transition">
+                            <h3 class="text-xl font-semibold mb-2">ميكنة كافة العمليات</h3>
+                            <p>إنشاء الواجبات، الاختبارات، تقييم الطلاب، ومركزية البيانات.</p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- منصات التعلم -->
+                <section id="platforms" class="mb-12 p-6 bg-white dark:bg-gray-800 rounded-lg shadow-lg theme-transition" data-aos="fade-up">
+                    <h2 class="text-2xl font-bold text-blue-600 dark:text-blue-400 mb-4">منصات التعلم (Learning Platforms)</h2>
+                    <p class="text-lg mb-4">
+                        هي من تطبيقات نظم إدارة التعلم، ولكنها تهدف في المقام الأول إلى تقديم دورات تدريبية ودروس تعليمية بفكر تدريبي لا يرتبط بمنهج دراسي أكاديمي، لكن يمكن استخدامها في التعليم الأكاديمي (مثل منصة إدمودو).
+                    </p>
+                    <h3 class="text-xl font-semibold mb-2">أنواع منصات التعلم:</h3>
+                    <ul class="list-disc pr-6 space-y-2">
+                        <li>
+                            <strong>منصات الدورات التدريبية:</strong> تدار من قبل شركات خاصة وتتيح البحث عن دورات تدريبية (مثل 
+                            <span class="font-bold">Coursera</span> و <span class="font-bold">Udemy</span>).
+                        </li>
+                        <li>
+                            <strong>منصات تعلم متكاملة:</strong> تتيح للمستخدم إنشاء فصل إلكتروني دراسي ورفع المحتوى وإضافة الطلاب (مثل 
+                            <span class="font-bold">Google Classroom</span> و <span class="font-bold">Edmodo</span>).
+                        </li>
+                    </ul>
+                </section>
+
+                <!-- الفرق بين النظم والمنصات (تفاعلي) -->
+                <section id="lms-vs-platforms" class="mb-12" data-aos="fade-right">
+                    <h2 class="text-2xl font-bold text-blue-600 dark:text-blue-400 mb-6 text-center">الفرق بين نظم الإدارة (LMS) ومنصات التعلم</h2>
+                    <div class="bg-white dark:bg-gray-800 rounded-lg shadow-lg p-6 theme-transition">
+                        <!-- أزرار التابات -->
+                        <div class="flex border-b border-gray-300 dark:border-gray-600 mb-4" id="tabs-buttons">
+                            <button class="tab-button active py-2 px-4 font-semibold border-b-2 border-transparent hover:border-blue-500 hover:text-blue-500 transition-colors" data-tab-target="tab-content-diff">المحتوى التعليمي</button>
+                            <button class="tab-button py-2 px-4 font-semibold border-b-2 border-transparent hover:border-blue-500 hover:text-blue-500 transition-colors" data-tab-target="tab-features">إمكانيات النظام</button>
+                            <button class="tab-button py-2 px-4 font-semibold border-b-2 border-transparent hover:border-blue-500 hover:text-blue-500 transition-colors" data-tab-target="tab-audience">الفئة المستهدفة</button>
+                            <button class="tab-button py-2 px-4 font-semibold border-b-2 border-transparent hover:border-blue-500 hover:text-blue-500 transition-colors" data-tab-target="tab-instructor">القائم بالتدريس</button>
+                        </div>
+                        
+                        <!-- محتوى التابات -->
+                        <div id="tabs-content">
+                            <!-- تم تغيير ID هنا لضمان عدم التعارض -->
+                            <div class="tab-content" id="tab-content-diff">
+                                <h3 class="text-xl font-semibold mb-2">المحتوى التعليمي</h3>
+                                <p><strong>المنصات:</strong> تركز على الدورات التدريبية لتأهيل مهني (مهارات عملية).</p>
+                                <p><strong>النظم (LMS):</strong> تركز على المقررات الدراسية الأكاديمية (مهارات عملية ومعارف نظرية).</p>
+                            </div>
+                            <div class="tab-content hidden" id="tab-features">
+                                <h3 class="text-xl font-semibold mb-2">إمكانيات النظام</h3>
+                                <p><strong>المنصات:</strong> تركز على إدارة المستخدمين، المحتوى، ووسائل الدفع النقدي.</p>
+                                <p><strong>النظم (LMS):</strong> شاملة تضم أنظمة امتحانات، مستودعات رقمية، وأنظمة إدارية تحاكي عمليات المؤسسة التعليمية.</p>
+                            </div>
+                            <div class="tab-content hidden" id="tab-audience">
+                                <h3 class="text-xl font-semibold mb-2">الفئة المستهدفة</h3>
+                                <p><strong>المنصات:</strong> متعلمون يريدون تطوير أدائهم المهني (متنوعو الأعمار والخلفيات).</p>
+                                <p><strong>النظم (LMS):</strong> متعلمون يريدون شهادة أكاديمية (تلاميذ وطلاب في مراحل سنية محددة).</p>
+                            </div>
+                            <div class="tab-content hidden" id="tab-instructor">
+                                <h3 class="text-xl font-semibold mb-2">القائم بالتدريس</h3>
+                                <p><strong>المنصات:</strong> مدرب ذو كفاءة أكاديمية وعملية في مجال محدد.</p>
+                                <p><strong>النظم (LMS):</strong> معلم مؤهل للتدريس التربوي ولديه خبرة أكاديمية.</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- التوظيف في التعليم المصري -->
+                <section id="egypt-use" class="mb-12" data-aos="fade-up">
+                    <h2 class="text-2xl font-bold text-blue-600 dark:text-blue-400 mb-6 text-center">توظيف المنصات التعليمية في التعليم المصري</h2>
+                    <p class="text-lg text-center mb-8 p-4 bg-white dark:bg-gray-800 rounded-lg shadow-md">
+                        بدأ الاستخدام الرسمي والملزم للمنصات التعليمية في مصر بعد أزمة كورونا، لضمان وجود مصدر تعليمي إلكتروني رسمي يسير جنباً إلى جنب مع التعليم التقليدي.
+                    </p>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                        <!-- التعليم المدرسي -->
+                        <div class="bg-white dark:bg-gray-800 rounded-lg shadow-xl p-6 theme-transition" data-aos="zoom-in">
+                            <h3 class="text-2xl font-semibold mb-4 text-center">أولاً: وزارة التربية والتعليم (التعليم المدرسي)</h3>
+                            <ul class="list-decimal pr-6 space-y-2 text-lg">
+                                <li id="edmodo"><strong>منصة إدمودو (Edmodo):</strong> منصة اجتماعية آمنة للاتصال والتعاون، استخدمت لإنشاء فصول إلكترونية ورفع البحوث الطلابية كبديل للامتحانات في 2020.</li>
+                                <li id="thaker"><strong>منصة ذاكر التعليمية:</strong> إحدى خدمات بنك المعرفة المصري، توفر كافة المناهج الدراسية لجميع المراحل التعليمية بشكل مجاني.</li>
+                                <li id="nagwa"><strong>منصة نجوى التعليمية:</strong> منصة تجارية بريطانية ضخمة (كورسات، فيديوهات، أسئلة)، أتاحتها الوزارة مجاناً عبر بنك المعرفة المصري.</li>
+                                <li id="live"><strong>منصة البث المباشر للحصص الافتراضية:</strong> منصة تابعة للوزارة تستخدم Microsoft Teams لبث حصص تفاعلية مباشرة بين المعلمين ذوي الخبرة والطلاب.</li>
+                            </ul>
+                        </div>
+                        
+                        <!-- التعليم الجامعي -->
+                        <div class="bg-white dark:bg-gray-800 rounded-lg shadow-xl p-6" data-aos="zoom-in" data-aos-delay="100">
+                            <h3 class="text-2xl font-semibold mb-4 text-center">ثانياً: الجامعات المصرية (التعليم الجامعي)</h3>
+                            <p class="text-lg mb-4">
+                                بعد إلزام الجامعات بتطبيق نظام "التعليم الهجين"، قامت كل جامعة بإعداد منصة تعلم خاصة بها. لم يتم توحيد المنصات، بل اختارت كل جامعة ما يناسبها:
+                            </p>
+                            <ul class="list-disc pr-6 space-y-2 text-lg">
+                                <li id="universities"><strong>جامعة القاهرة:</strong> اشترت نظام <span class="font-bold">Blackboard</span> التجاري.</li>
+                                <li><strong>جامعة المنصورة:</strong> وظفت أدوات مجانية متنوعة مثل <span class="font-bold">Moodle</span>, <span class="font-bold">Teams</span>, و <span class="font-bold">OneDrive</span>.</li>
+                                <li><strong>جامعة المنيا:</strong> قامت ببرمجة منصة تعليمية خاصة بها (بوابة المقررات الدراسية) لرفع المحاضرات، مع تطويرها لتتكامل مع <span class="font-bold">Teams</span> و <span class="font-bold">Forms</span>.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </section>
+            </main>
+        </div>
+    </div>
+
+    <!-- الفوتر العصري والأنيق -->
+    <footer class="footer-modern text-white relative mt-20" data-aos="fade-up">
+        <!-- موجات SVG -->
+        <div class="footer-waves">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 320" preserveAspectRatio="none">
+                <path fill="rgba(255,255,255,0.05)" fill-opacity="1" d="M0,96L48,112C96,128,192,160,288,160C384,160,480,128,576,122.7C672,117,768,139,864,138.7C960,139,1056,117,1152,112C1248,107,1344,117,1392,122.7L1440,128L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z"></path>
+            </svg>
+        </div>
+        
+        <div class="footer-content container mx-auto px-6 py-12">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-8">
+                <!-- معلومات الموقع والمطور -->
+                <div class="footer-card" data-aos="fade-right">
+                    <h4 class="footer-title">عن الموقع</h4>
+                    <div class="space-y-3 text-gray-300">
+                        <p class="text-lg">
+                            تمت برمجة هذا الموقع بواسطة:
+                        </p>
+                        <p class="text-xl font-bold text-blue-300 hover:text-blue-200 transition-colors">
+                            البرمج : اسماعيل سيد
+                        </p>
+                        <p class="text-lg mt-4">
+                            محتوى الموقع من كتاب:
+                        </p>
+                        <p class="text-2xl mt-2">
+                            <span class="doctor-name-glow">دكتوره نورا عادل </span>
+                        </p>
+                        <p class="text-sm text-gray-400 mt-6 pt-6 border-t border-gray-700">
+                            &copy; <span id="current-year"></span>   جميع الحقوق محفوظة:ابو السباع
+                        </p>
+                    </div>
+                </div>
+                
+                <!-- أقسام الفصل -->
+                <div class="footer-card" data-aos="fade-up" data-aos-delay="100">
+                    <h4 class="footer-title">أقسام الفصل</h4>
+                    <ul class="space-y-2">
+                        <li>
+                            <a href="#goal" class="footer-link-item text-gray-300 hover:text-white">
+                                <span class="mr-2">📚</span> الهدف العام
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#intro-lms" class="footer-link-item text-gray-300 hover:text-white">
+                                <span class="mr-2">🎯</span> مقدمة في نظم الإدارة
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#lms-tasks" class="footer-link-item text-gray-300 hover:text-white">
+                                <span class="mr-2">⚙️</span> مهام نظم الإدارة
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#platforms" class="footer-link-item text-gray-300 hover:text-white">
+                                <span class="mr-2">💻</span> منصات التعلم
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#egypt-use" class="footer-link-item text-gray-300 hover:text-white">
+                                <span class="mr-2">🇪🇬</span> التوظيف في مصر
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- معلومات التواصل -->
+                <div class="footer-card" data-aos="fade-left" data-aos-delay="200">
+                    <h4 class="footer-title">للتواصل</h4>
+                    <div class="space-y-4">
+                        <a href="tel:+201029843800" class="footer-contact-item flex items-center text-gray-300 hover:text-white group">
+                            <svg class="footer-contact-icon w-6 h-6 ml-3 text-cyan-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"></path>
+                            </svg>
+                            <span class="font-mono text-lg tracking-wider" dir="ltr">01029843800</span>
+                        </a>
+                        <a href="mailto:ismail.sayed.coder@gmail.com" class="footer-contact-item flex items-center text-gray-300 hover:text-white group">
+                            <svg class="footer-contact-icon w-6 h-6 ml-3 text-cyan-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
+                            </svg>
+                            <span class="text-lg break-all">ismail.sayed.coder@gmail.com</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- خط فاصل -->
+            <div class="border-t border-white border-opacity-20 my-8"></div>
+
+            <!-- حقوق النشر -->
+            <div class="text-center text-gray-400">
+                <p class="text-lg mb-2">
+                    تصميم وتطوير بأحدث التقنيات والتأثيرات البصرية المتقدمة
+                </p>
+                <p class="text-sm">
+                    Made with ❤️ by Ismail Sayed
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- زر العودة للأعلى -->
+    <button id="back-to-top" class="hidden fixed bottom-6 left-6 bg-blue-600 hover:bg-blue-700 text-white p-3 rounded-full shadow-lg transition-all duration-300 z-50">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 10l7-7m0 0l7 7m-7-7v18"></path></svg>
+    </button>
+
+    <!-- سكربتات JS -->
+    <script>
+        // تشغيل مكتبة AOS للأنيميشن
+        AOS.init({
+            duration: 800, // مدة الأنيميشن
+            once: true, // مرة واحدة فقط
+        });
+
+        // --- 1. سكربت تبديل الوضع الليلي مع تأثيرات عبقرية ---
+        const themeToggle = document.getElementById('theme-toggle');
+        const darkIcon = document.getElementById('theme-toggle-dark-icon');
+        const lightIcon = document.getElementById('theme-toggle-light-icon');
+        
+        // دالة للحصول على الثيم الحالي من localStorage
+        function getTheme() {
+            return localStorage.getItem('theme') || 
+                   (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        }
+        
+        // دالة لتطبيق الثيم
+        function applyTheme(theme) {
+            if (theme === 'dark') {
+                document.documentElement.classList.add('dark');
+                darkIcon.style.opacity = '0';
+                lightIcon.style.opacity = '1';
+                createStars();
+            } else {
+                document.documentElement.classList.remove('dark');
+                darkIcon.style.opacity = '1';
+                lightIcon.style.opacity = '0';
+                removeStars();
+            }
+            localStorage.setItem('theme', theme);
+        }
+        
+        // تطبيق الثيم عند التحميل
+        applyTheme(getTheme());
+        
+        // دالة لإنشاء النجوم في الوضع الداكن
+        function createStars() {
+            removeStars(); // إزالة النجوم القديمة أولاً
+            const body = document.body;
+            for (let i = 0; i < 50; i++) {
+                const star = document.createElement('div');
+                star.className = 'star';
+                star.style.width = Math.random() * 3 + 1 + 'px';
+                star.style.height = star.style.width;
+                star.style.left = Math.random() * 100 + '%';
+                star.style.top = Math.random() * 100 + '%';
+                star.style.animationDelay = Math.random() * 2 + 's';
+                star.style.animationDuration = (Math.random() * 2 + 1) + 's';
+                star.style.zIndex = '0';
+                body.appendChild(star);
+            }
+        }
+        
+        // دالة لإزالة النجوم
+        function removeStars() {
+            document.querySelectorAll('.star').forEach(star => star.remove());
+        }
+        
+        // دالة لإضافة تأثير ripple
+        function createRipple(event) {
+            const button = event.currentTarget;
+            const ripple = document.createElement('span');
+            const rect = button.getBoundingClientRect();
+            const size = Math.max(rect.width, rect.height);
+            const x = event.clientX - rect.left - size / 2;
+            const y = event.clientY - rect.top - size / 2;
+            
+            ripple.style.width = ripple.style.height = size + 'px';
+            ripple.style.left = x + 'px';
+            ripple.style.top = y + 'px';
+            ripple.style.position = 'absolute';
+            ripple.style.borderRadius = '50%';
+            ripple.style.background = 'rgba(255, 255, 255, 0.5)';
+            ripple.style.transform = 'scale(0)';
+            ripple.style.animation = 'ripple 0.6s ease-out';
+            ripple.style.pointerEvents = 'none';
+            
+            button.appendChild(ripple);
+            
+            setTimeout(() => ripple.remove(), 600);
+        }
+        
+        // إضافة تأثيرات عند النقر
+        themeToggle.addEventListener('click', (e) => {
+            // تأثير ripple
+            createRipple(e);
+            
+            // دوران الأيقونة
+            const icon = document.documentElement.classList.contains('dark') ? darkIcon : lightIcon;
+            icon.classList.add('icon-rotate');
+            setTimeout(() => icon.classList.remove('icon-rotate'), 600);
+            
+            // تبديل الثيم
+            const currentTheme = getTheme();
+            const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+            
+            // إضافة fade effect للصفحة
+            document.body.style.transition = 'opacity 0.3s ease';
+            document.body.style.opacity = '0.7';
+            
+            setTimeout(() => {
+                applyTheme(newTheme);
+                document.body.style.opacity = '1';
+                
+                // إضافة fade-theme class للعناصر
+                document.querySelectorAll('section, .bg-white, .dark\\:bg-gray-800').forEach(el => {
+                    el.classList.add('fade-theme');
+                    setTimeout(() => el.classList.remove('fade-theme'), 500);
+                });
+            }, 150);
+            
+            // تأثير pulse للزر
+            themeToggle.classList.add('active');
+            setTimeout(() => themeToggle.classList.remove('active'), 2000);
+        });
+
+        // --- 2. سكربت زر العودة للأعلى ---
+        const backToTopButton = document.getElementById('back-to-top');
+
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 300) {
+                backToTopButton.classList.remove('hidden');
+            } else {
+                backToTopButton.classList.add('hidden');
+            }
+        });
+
+        backToTopButton.addEventListener('click', () => {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+
+        // --- 3. سكربت تتبع القسم النشط في الشريط الجانبي ---
+        const sections = document.querySelectorAll('main section[id]');
+        const navLinks = document.querySelectorAll('aside nav ul li a.sidebar-link');
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                const id = entry.target.getAttribute('id');
+                const activeLink = document.querySelector(`aside nav ul li a[href="#${id}"]`);
+                
+                if (entry.isIntersecting) {
+                    // إلغاء تنشيط كل الروابط
+                    navLinks.forEach(link => {
+                        link.classList.remove('active', 'bg-blue-600', 'text-white', 'dark:bg-blue-500');
+                        link.classList.add('hover:bg-gray-200', 'dark:hover:bg-gray-700');
+                    });
+                    
+                    // تنشيط الرابط المطابق
+                    if (activeLink) {
+                        activeLink.classList.add('active', 'bg-blue-600', 'text-white', 'dark:bg-blue-500');
+                        activeLink.classList.remove('hover:bg-gray-200', 'dark:hover:bg-gray-700');
+                    }
+                }
+            });
+        }, {
+            rootMargin: '-40% 0px -60% 0px', // يحدد القسم النشط عندما يكون في النصف العلوي من الشاشة
+            threshold: 0
+        });
+
+        sections.forEach(section => {
+            observer.observe(section);
+        });
+
+
+        // سكربت الأكورديون التفاعلي (للمهام)
+        const accordionContainer = document.getElementById('accordion-container');
+        if (accordionContainer) {
+            const accordionButtons = accordionContainer.querySelectorAll('.accordion-button');
+            
+            accordionButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    const content = button.nextElementSibling;
+                    const svg = button.querySelector('svg');
+
+                    // إغلاق جميع الأكورديونات الأخرى
+                    accordionButtons.forEach(otherButton => {
+                        if (otherButton !== button) {
+                            otherButton.classList.remove('active');
+                            otherButton.nextElementSibling.classList.remove('open');
+                            otherButton.querySelector('svg').classList.remove('rotate-180');
+                        }
+                    });
+
+                    // فتح أو إغلاق الأكورديون الحالي
+                    button.classList.toggle('active');
+                    content.classList.toggle('open');
+                    svg.classList.toggle('rotate-180');
+                });
+            });
+        }
+
+        // سكربت التابات التفاعلية (للمقارنة)
+        const tabsContainer = document.getElementById('lms-vs-platforms');
+        if (tabsContainer) {
+            const tabButtons = tabsContainer.querySelectorAll('.tab-button');
+            const tabContents = tabsContainer.querySelectorAll('.tab-content');
+
+            tabButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    const targetId = button.getAttribute('data-tab-target');
+                    const targetContent = document.getElementById(targetId);
+
+                    // إخفاء جميع المحتويات وإلغاء تنشيط الأزرار
+                    tabContents.forEach(content => content.classList.add('hidden'));
+                    tabButtons.forEach(btn => btn.classList.remove('active'));
+
+                    // إظهار المحتوى المستهدف وتنشيط الزر
+                    if (targetContent) {
+                        targetContent.classList.remove('hidden');
+                    }
+                    button.classList.add('active');
+                });
+            });
+        }
+    </script>
+</body>
+</html>
+
